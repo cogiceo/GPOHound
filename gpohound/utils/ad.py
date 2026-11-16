@@ -143,9 +143,10 @@ class ActiveDirectoryUtils:
                 domains_dict = {"0": None}
 
                 for idx, domain in enumerate(domains, start=1):
-                    domain_name = domain["name"].lower()
-                    domains_dict.update({str(idx): domain_name})
-                    prompt_string += f"\n[bold]  {idx}. " + domain_name + "[/bold]"
+                    if "name" in domain and domain["name"]:
+                        domain_name = domain["name"].lower()
+                        domains_dict.update({str(idx): domain_name})
+                        prompt_string += f"\n[bold]  {idx}. " + domain_name + "[/bold]"
 
                 domain_idx = Prompt.ask(
                     prompt_string + "\n",
